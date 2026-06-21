@@ -2146,6 +2146,11 @@ static void msm_pdev_shutdown(struct platform_device *pdev)
 		/* set this after lastclose to allow kickoff from lastclose */
 		priv->shutdown_in_progress = true;
 	}
+	struct drm_device *drm = platform_get_drvdata(pdev);
+	struct msm_drm_private *priv = drm ? drm->dev_private : NULL;
+
+	if (!priv || !priv->kms)
+		return;
 
 	drm_atomic_helper_shutdown(drm);
 }
